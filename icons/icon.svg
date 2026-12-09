@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <!-- 背景 -->
+  <rect width="192" height="192" rx="40" fill="#2d7dd2"/>
+  <!-- ゴミ箱本体 -->
+  <rect x="52" y="80" width="88" height="76" rx="10" fill="white" opacity="0.95"/>
+  <!-- フタ -->
+  <rect x="44" y="62" width="104" height="20" rx="8" fill="white"/>
+  <!-- 取っ手 -->
+  <rect x="80" y="48" width="32" height="16" rx="6" fill="white"/>
+  <!-- ライン装飾 -->
+  <rect x="76" y="96" width="8" height="44" rx="4" fill="#2d7dd2" opacity="0.5"/>
+  <rect x="92" y="96" width="8" height="44" rx="4" fill="#2d7dd2" opacity="0.5"/>
+  <rect x="108" y="96" width="8" height="44" rx="4" fill="#2d7dd2" opacity="0.5"/>
+</svg>
