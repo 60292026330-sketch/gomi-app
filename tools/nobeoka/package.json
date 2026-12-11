@@ -1,0 +1,10 @@
+{
+  "name": "nobeoka-calendar-tools",
+  "private": true,
+  "description": "延岡市のごみ収集カレンダー（PDF）から収集日データを作るための道具。アプリ本体とは別に npm install する。",
+  "type": "module",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "pdfjs-dist": "^5.7.284"
+  }
+}

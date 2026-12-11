@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* 旧バージョン（Kiro版）のファイルは読み込まない */
+@source not "../../legacy";
+
+@theme {
+  --color-brand: #2d7dd2;
+  --color-brand-light: #e3f2fd;
+  --color-brand-dark: #1565c0;
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans", "Noto Sans Devanagari",
+    "Noto Sans Myanmar", "Meiryo", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-gray-50 text-gray-800 font-sans min-h-dvh;
+  }
+  button,
+  a {
+    cursor: pointer;
+  }
+  /* キーボード操作のときだけ、はっきりした枠を出す */
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  input[type="search"]::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ビルマ文字は上下に記号が重なり、ふつうの行の高さだと上下の行がぶつかる。
+   レイヤーの外に書くと Tailwind の text-xs などの行の高さより優先される */
+:lang(my) {
+  line-height: 1.9;
+}
+:lang(my) * {
+  line-height: inherit;
+}
+
+/* 中国語は、日本語のフォントだと字の形が少し違う（漢字の字形）ので中国語のフォントを先に使う */
+:lang(zh-CN) {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", var(--font-sans);
+}
+
+/* カメラ：AIが調べているあいだ、枠の中を上下に動く線 */
+.scan-line {
+  top: 12%;
+  box-shadow: 0 0 12px 3px rgb(125 211 252 / 0.8);
+  animation: scan-sweep 1.6s ease-in-out infinite alternate;
+}
+@keyframes scan-sweep {
+  to { top: 88%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-line { animation: none; top: 50%; }
+}

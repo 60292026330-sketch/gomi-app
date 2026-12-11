@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gomi-app",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // 静的ファイル（画面）。/api/* だけ Worker（サーバー処理）を先に通す
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // データベース（Cloudflare D1）
+  // ※ デプロイ前に `npx wrangler d1 create gomi-db` を実行し、表示された database_id に置き換える
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gomi-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // 画像認識AI（Cloudflare Workers AI）
+  "ai": { "binding": "AI", "remote": true },
+
+  // 公開してよい設定値
+  // ※ 秘密の鍵 AUTH_SECRET はここに書かない。`npx wrangler secret put AUTH_SECRET` で登録する
+  "vars": {
+    // パスワードのハッシュ計算（PBKDF2）の回数。無料プランの CPU 時間（10ms）に収まる値。
+    // 有料プランにしたら 100000 まで増やせる（次回ログイン時に自動で作り直す）
+    "PASSWORD_ITERATIONS": "5000",
+    "AI_DAILY_LIMIT_PER_USER": "30",
+    "AI_DAILY_LIMIT_TOTAL": "800"
+  },
+
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "gomi-app",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ゴミ分別ガイド — 多言語・カメラAI・収集日カレンダー対応（Cloudflare Workers + D1）",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "npm run build && vite preview",
+    "typecheck": "tsc -p tsconfig.client.json && tsc -p tsconfig.worker.json",
+    "test": "vitest run",
+    "seed:build": "node scripts/build-seed.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply gomi-db --local",
+    "db:seed:local": "npm run seed:build && wrangler d1 execute gomi-db --local --file=seed/seed.sql",
+    "db:migrate:remote": "wrangler d1 migrations apply gomi-db --remote -c wrangler.jsonc",
+    "db:seed:remote": "npm run seed:build && wrangler d1 execute gomi-db --remote --file=seed/seed.sql --yes -c wrangler.jsonc",
+    "deploy": "node scripts/check-config.mjs && npm run typecheck && npm test && npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types --strict-vars=false",
+    "icons:build": "node scripts/build-icons.mjs",
+    "setup:cloudflare": "node scripts/setup-cloudflare.mjs",
+    "check:deploy": "node scripts/check-deploy.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.13.24"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.1",
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.172.1"
+  },
+  "allowScripts": {
+    "workerd@1.20261201.1": true,
+    "workerd@1.20261207.1": true,
+    "esbuild@0.28.2": true
+  }
+}
